@@ -1,7 +1,7 @@
 # Set up IAM roles for services to assume
 module "scheduler_iam_role" {
     source = "../../../04-iam-role-module/modules/iam-role"
-    role_name = var.scheduler_iam_role
+    role_name = "scheduler-mfa-check-role-${var.environment}"
     description = var.description
     
     assume_role_policy = jsonencode(
@@ -26,7 +26,7 @@ module "scheduler_iam_role" {
 
 module "lambda_iam_role" {
     source = "../../../04-iam-role-module/modules/iam-role"
-    role_name = var.lambda_iam_role
+    role_name = "lambda-mfa-check-role-${var.environment}"
     description = var.description
     
     assume_role_policy = jsonencode(
@@ -51,7 +51,7 @@ module "lambda_iam_role" {
 
 # Lambda function
 resource "aws_lambda_function" "mfa_compliance_check" {
-    function_name = var.lambda_function
+    function_name = "mfa-compliance-checker-${var.environment}"
     role = module.lambda_iam_role.role_arn
     filename      = "lambda/handler.zip"
     runtime       = "python3.12"
@@ -87,7 +87,7 @@ resource "aws_lambda_permission" "allow_scheduler" {
 
 # SNS topic to send alerts
 resource "aws_sns_topic" "alerter" {
-  name = var.sns_topic
+  name = "mfa-alerts-${var.environment}"
   kms_master_key_id = "alias/aws/sns"
 
 tags = var.tags
