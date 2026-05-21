@@ -1,0 +1,52 @@
+name: Project 07 - MFA Compliance Checker - Prod
+
+on:
+  push:
+    branches:
+      - '**'
+    paths:
+      - '07-mfa-compliance-checker/environments/prod/**'
+      - '07-mfa-compliance-checker/modules/**'  
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '07-mfa-compliance-checker/environments/prod/**'
+      - '07-mfa-compliance-checker/modules/**'  
+
+jobs:
+  terraform-prod:
+    name: Terraform Prod
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform Init
+        run: terraform init
+        working-directory: ./07-mfa-compliance-checker/environments/prod
+
+      - name: Terraform Format Check
+        run: terraform fmt -check
+        working-directory: ./07-mfa-compliance-checker/environments/prod
+
+      - name: Terraform Validate
+        run: terraform validate
+        working-directory: ./07-mfa-compliance-checker/environments/prod
+
+      - name: Terraform Plan
+        run: terraform plan
+        working-directory: ./07-mfa-compliance-checker/environments/prod
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      - name: Terraform Apply
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: terraform apply -auto-approve
+        env:
+            AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+            AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}

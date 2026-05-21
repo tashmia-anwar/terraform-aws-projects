@@ -1,4 +1,4 @@
-name: Terraform CI
+name: Project 07 - MFA Compliance Checker - Dev
 
 on:
   push:

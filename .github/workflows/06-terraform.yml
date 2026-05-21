@@ -1,9 +1,9 @@
-name: Terraform CI
+name: Project 06 - GitHub Actions CI/CD
 
 on:
   push:
     branches:
-      - main
+      - "**"
     paths:
       - '06-github-actions-cicd/**'
   pull_request:
@@ -19,7 +19,7 @@ jobs:
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
