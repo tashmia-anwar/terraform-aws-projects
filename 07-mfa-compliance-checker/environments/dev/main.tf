@@ -28,7 +28,7 @@ module "lambda_mfa_check" {
     "arn:aws:iam::aws:policy/service-role/AWSLambdaRole"
   ]
 
-  cron_schedule = "cron(0 14 * * ? *)"
+  cron_schedule = "cron(0 10 * * ? *)"
 
   email = "tashmia.anwar20@gmail.com"
 
