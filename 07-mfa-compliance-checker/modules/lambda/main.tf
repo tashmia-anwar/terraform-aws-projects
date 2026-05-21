@@ -57,6 +57,12 @@ resource "aws_lambda_function" "mfa_compliance_check" {
     runtime       = "python3.12"
     handler       = "handler.lambda_handler"
 
+    environment {
+      variables = {
+        SNS_TOPIC_ARN = aws_sns_topic.alerter.arn
+      }
+    }
+
     tags = var.tags
 }
 
