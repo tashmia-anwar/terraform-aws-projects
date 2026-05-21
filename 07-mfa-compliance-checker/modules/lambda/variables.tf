@@ -16,21 +16,21 @@ variable "lambda_policy_arns" {
 variable "description" {
   description = "Description of the IAM role"
   type        = string
-  default = ""
+  default     = ""
 }
 
 variable "cron_schedule" {
   description = "Schedule name for Lambda function trigger"
-  type = string
+  type        = string
 }
 
 variable "email" {
   description = "Email address to subscribe to SNS alerts"
-  type = string
+  type        = string
 }
 
 variable "tags" {
   description = "Tags to apply"
-  type = map(string)
-  default = {}
+  type        = map(string)
+  default     = {}
 }
