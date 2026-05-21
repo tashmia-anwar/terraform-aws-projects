@@ -33,7 +33,7 @@ module "lambda_mfa_check" {
   email = "tashmia.anwar20@gmail.com"
 
   tags = {
-  Environment = local.environment
-  ManagedBy   = "terraform"
-}
+    Environment = local.environment
+    ManagedBy   = "terraform"
+  }
 }
