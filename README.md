@@ -21,9 +21,15 @@ Lambda function that scans for IAM access keys older than 90 days and sends an a
 ### [06 - GitHub Actions CI/CD](./06-github-actions-cicd)
 GitHub Actions workflow that validates and plans Terraform code.
 
+### [07 - MFA Compliance Checker](./07-mfa-compliance-checker)
+Lambda function that scans IAM users for missing MFA devices and sends an SNS alert.
+Deployed across dev and prod environments using a reusable Terraform module structure.
+
 ## Tools Used
 - Terraform
-- AWS (EC2, VPC, ALB, S3)
+- AWS (EC2, VPC, ALB, S3, Lambda, SNS, IAM, EventBridge, CloudWatch)
+- Python (boto3)
+- GitHub Actions
 - Git/GitHub
 - VS Code
 
