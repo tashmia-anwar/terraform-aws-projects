@@ -25,6 +25,9 @@ GitHub Actions workflow that validates and plans Terraform code.
 Lambda function that scans IAM users for missing MFA devices and sends an SNS alert.
 Deployed across dev and prod environments using a reusable Terraform module structure.
 
+### [08 - VPC Module](./08-vpc-module)
+Terraform module that creates a production-ready VPC with public and private subnets dynamically distributed across 1-3 availability zones, an internet gateway, and a NAT instance for private subnet internet access.
+
 ## Tools Used
 - Terraform
 - AWS (EC2, VPC, ALB, S3, Lambda, SNS, IAM, EventBridge, CloudWatch)
